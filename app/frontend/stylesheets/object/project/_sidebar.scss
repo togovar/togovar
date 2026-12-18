@@ -423,13 +423,13 @@
 .sidebar-rail {
   display: none;
   flex-direction: column;
-  gap: 5px;
+  gap: 3px;
   align-items: center;
-  // 100% にすると閉じるアニメーション中に広い幅から縮み、中央寄せのラベルが横へ流れて見える。
-  // 折りたたみ後の幅に固定して、アニメーション中も最終位置に表示する。
+
   width: var(--width-sidebar-collapsed);
   height: 100%;
-  padding: 12px 0;
+  // 開閉で「‹」「›」の高さがずれないようにする。
+  padding: 5px 0 12px;
   font-size: 13px;
   font-weight: bold;
   color: white;
@@ -456,6 +456,10 @@
   // サイドバーは画面右側にあり、左へ広がって開くため「‹」で開く方向を示す。
   // 見出し左の「›」（閉じる）と対になり、hover で明るくなり開く方向（左）へ少し動かして反応を揃える。
   > .chevron {
+    display: flex;
+    align-items: center;
+    // .sidebar-close の「›」と同じ Y 位置に表示する。
+    height: calc(16px * 1.5);
     font-size: 12px;
     opacity: 0.7;
     // Font Awesome の「‹」はグリフ内で左寄りに見えるため、見た目の中心へ1px戻す。
@@ -534,12 +538,10 @@
   transition: opacity var(--gui-duration);
 
   &::before {
-    // Font Awesome の「›」はグリフ内で右寄りに見え、見出し文字に近づきすぎるため左へ2px戻す。
-    // transform とは別プロパティなので、hover 時の translateX(2px) と合成されて元の位置まで動く。
-    translate: -2px 0;
     font-family: 'Font Awesome 7 Free', sans-serif;
     font-weight: 900;
     content: var(--icon-chevron-right);
+    translate: -2px 0;
     transition: transform var(--gui-duration);
   }
 
