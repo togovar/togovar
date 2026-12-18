@@ -419,17 +419,17 @@
 // =============================================================================
 
 // 折りたたみ時に .LayoutAside 全高を占める縦長の「開く」ボタン。
-// 何のパネルが隠れているか分かるよう縦書きラベルを出す。アイコンはラベルと重複するため置かない。
+// 何のパネルが隠れているか分かるよう縦書きラベルを出し、その上に開く方向を示す「‹」を置く。
 .sidebar-rail {
   display: none;
   flex-direction: column;
-  gap: 5px;
+  gap: 3px;
   align-items: center;
-  // 100% にすると閉じるアニメーション中に広い幅から縮み、中央寄せのラベルが横へ流れて見える。
-  // 折りたたみ後の幅に固定して、アニメーション中も最終位置に表示する。
+
   width: var(--width-sidebar-collapsed);
   height: 100%;
-  padding: 12px 0;
+  // 開閉で「‹」「›」の高さがずれないようにする。
+  padding: 5px 0 12px;
   font-size: 13px;
   font-weight: bold;
   color: white;
@@ -453,14 +453,18 @@
     outline-offset: -2px;
   }
 
-  // 見出し左の「‹」（閉じる）と対になる「›」で、押すと開くことを示す。
-  // .sidebar-close と同じく、hover で明るくなり開く方向（右）へ少し動かして反応を揃える。
+  // サイドバーは画面右側にあり、左へ広がって開くため「‹」で開く方向を示す。
+  // 見出し左の「›」（閉じる）と対になり、hover で明るくなり開く方向（左）へ少し動かして反応を揃える。
   > .chevron {
+    display: flex;
+    align-items: center;
+    // .sidebar-close の「›」と同じ Y 位置に表示する。
+    height: calc(16px * 1.5);
     font-size: 12px;
     opacity: 0.7;
-    // Font Awesome の「›」はグリフ内で右寄りに見えるため、見た目の中心へ1px戻す。
+    // Font Awesome の「‹」はグリフ内で左寄りに見えるため、見た目の中心へ1px戻す。
     // transform とは別プロパティなので、hover 時の translateX と合成される。
-    translate: -1px 0;
+    translate: 1px 0;
     transition:
       opacity var(--gui-duration),
       transform var(--gui-duration);
@@ -468,7 +472,7 @@
     &::before {
       font-family: 'Font Awesome 7 Free', sans-serif;
       font-weight: 900;
-      content: var(--icon-chevron-right);
+      content: var(--icon-chevron-left);
     }
   }
 
@@ -478,7 +482,7 @@
     opacity: 1;
 
     @media (prefers-reduced-motion: no-preference) {
-      transform: translateX(2px);
+      transform: translateX(-2px);
     }
   }
 
@@ -515,8 +519,8 @@
   }
 }
 
-// 各パネル見出しの左に置く開閉アイコン。ボタン枠を出さず「‹」だけで閉じる方向を示す。
-// hover で背景の四角を出すと周囲のボタンと浮くため、明るさと左への小さな移動だけで反応させる。
+// 各パネル見出しの左に置く開閉アイコン。サイドバーは右端へ畳まれるため、ボタン枠を出さず「›」だけで閉じる方向を示す。
+// hover で背景の四角を出すと周囲のボタンと浮くため、明るさと右への小さな移動だけで反応させる。
 .sidebar-close {
   display: inline-flex;
   flex-shrink: 0;
@@ -536,7 +540,8 @@
   &::before {
     font-family: 'Font Awesome 7 Free', sans-serif;
     font-weight: 900;
-    content: var(--icon-chevron-left);
+    content: var(--icon-chevron-right);
+    translate: -2px 0;
     transition: transform var(--gui-duration);
   }
 
@@ -547,7 +552,7 @@
     // .sidebar-rail と同じく、動きを減らす設定では明るさの変化だけにする。
     &::before {
       @media (prefers-reduced-motion: no-preference) {
-        transform: translateX(-2px);
+        transform: translateX(2px);
       }
     }
   }
